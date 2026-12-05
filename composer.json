@@ -1,0 +1,17 @@
+{
+    "name": "nocustpay/nocustpay-for-j2commerce",
+    "description": "Accept crypto payments in J2Commerce through NoCustPay.",
+    "type": "joomla-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "nocustpay/nocustpay-php": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {"NoCustPayJ2commerce\\Plugin\\J2Commerce\\PaymentNocustpay\\": "src/"}
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
