@@ -88,6 +88,6 @@ Checker to run before release: JEDChecker (Joomla Extension Directory checker).
 `.github/workflows/release.yml` builds the zip and publishes it to the CDN (`https://cdn.nocustpay.com`).
 
 1. Bump the version in the plugin's own files (the `payment_nocustpay.xml` version must match the tag) and add a `## <version>` section to `CHANGELOG.md`; the workflow stops without it.
-2. Push a tag `v<version>`, for example `v1.0.1`. The workflow uploads `plugins/j2commerce/<version>/j2commerce-<version>.zip` (never overwritten), refreshes `plugins/j2commerce/latest/j2commerce.zip`, `plugins/j2commerce/update.xml` and this plugin's entry in `plugins/manifest.json`, and creates a GitHub release with the zip and the changelog section.
+2. Push a tag `v<version>`, for example `v1.0.1`. The workflow uploads `plugins/j2commerce/<version>/j2commerce-<version>.zip` (never overwritten), refreshes `plugins/j2commerce/latest/j2commerce.zip`, `plugins/j2commerce/update.xml`, and creates a GitHub release with the zip and the changelog section.
 
-To check a build first, run the workflow by hand (Actions > release > Run workflow) with a version; "Dry run" is on by default. The `cdn` environment holds the bucket secrets `S3_ENDPOINT`, `S3_BUCKET`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, and the variable `S3_REGION`.
+To check a build first, run the workflow by hand (Actions > release > Run workflow) with a version; "Dry run" is on by default. The bucket secrets `S3_ENDPOINT`, `S3_BUCKET`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are organization secrets of `nocustpay`; the `cdn` environment holds the variable `S3_REGION`.
